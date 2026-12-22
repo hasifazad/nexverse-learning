@@ -1,0 +1,20 @@
+server {
+    listen 80;
+    server_name red.apple.work.gd;
+    root /home/ubuntu/nexverse/nginx/sites/website-1;
+    index index.html;
+}
+
+server {
+    listen 80;
+    server_name green.apple.work.gd;
+    root /home/ubuntu/nexverse/nginx/sites/website-2;
+    index index.html; 
+}
+
+server {
+    listen 80;
+    server_name blue.apple.work.gd;
+    root /home/ubuntu/nexverse/nginx/sites/website-3;
+    index index.html;
+}

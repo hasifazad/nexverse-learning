@@ -1,0 +1,10 @@
+1. create login credentials (AWS)
+2. create an EC2 instance
+3. set the public ip in dns records (A, CNAME)
+3. check the port number 80 is locked & check wheather nginx is installed
+     -if is enabled, skip the nginx installation
+4. disable server tokens
+    - create a config called http.conf inside /etc/nginx/conf.d (using sym link)
+
+
+
