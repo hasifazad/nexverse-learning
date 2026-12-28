@@ -1,0 +1,23 @@
+name: github context workflow
+env:
+  USERNAME: "hasif"
+on: push
+jobs:
+  job-1:
+    env:
+      USERNAME: "job_one"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$USERNAME"
+  job-2:
+    env:
+      USERNAME: "job_two"
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          USERNAME: "steps open"
+        run: echo "$USERNAME"
+  job-3:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ${{ env.USERNAME }}
