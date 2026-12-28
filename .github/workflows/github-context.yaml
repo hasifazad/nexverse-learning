@@ -5,7 +5,9 @@ on: push
 jobs:
   job-1:
     env:
-      USERNAME: "job_one"
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      USERNAME: ${{ vars.USERNAME }}
+      PUBLIC_IP: ${{ vars.PUBLIC_IP }}
     runs-on: ubuntu-latest
     steps:
       - run: echo "$USERNAME"
@@ -13,6 +15,12 @@ jobs:
       - run: echo ${{ vars.STAGE }}
       - run: echo ${{ github.actor }}
       - run: echo ${{ github.ref_name }}
+      - run: |
+          ssh-agent -a $SSH_AUTH_SOCK > /dev/null
+          ssh-add - <<< "${{ secrets.SSH_PRIVATE_KEY }}"
+          ssh -o StrictHostKeyChecking=no -p 22 ${{ secrets.USERNAME }}@${{ secrets.PUBLIC_IP }} << 'EOF'
+            sudo apt-get install nginx
+          EOF 
   job-2:
     env:
       USERNAME: "job_two"
