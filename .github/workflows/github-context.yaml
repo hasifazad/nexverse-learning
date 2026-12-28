@@ -9,6 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "$USERNAME"
+      - run: echo ${{ secrets.SSH_PRIVATE_KEY }}
+      - run: echo ${{ vars.STAGE }}
+      - run: echo ${{ github.actor }}
+      - run: echo ${{ github.ref_name }}
   job-2:
     env:
       USERNAME: "job_two"
