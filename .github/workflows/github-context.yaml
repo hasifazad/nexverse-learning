@@ -16,9 +16,9 @@ jobs:
       - run: echo ${{ github.ref_name }}
       - uses: appleboy/ssh-action@v1
         with:
-          ssh_private_key: ${{ env.SSH_PRIVATE_KEY }}
+          host: ${{ env.PUBLIC_IP }}
+          key: ${{ env.SSH_PRIVATE_KEY }}
           username: ${{ env.USERNAME }}
-          public_ip: ${{ env.PUBLIC_IP }}
           script: |
             pwd
             ls -al
