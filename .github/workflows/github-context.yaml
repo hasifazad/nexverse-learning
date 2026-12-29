@@ -15,7 +15,7 @@ jobs:
       - run: echo ${{ github.actor }}
       - run: echo ${{ github.ref_name }}
       - uses: actions/checkout@v7
-      - uses: appleboy/ssh-action@v1
+      - uses: appleboy/ssh-action@v1.2.0
         env:
           ARG1: ${{ vars.ARG1 }}
           ARG2: ${{ vars.ARG2 }}
@@ -25,11 +25,7 @@ jobs:
           key: ${{ env.SSH_PRIVATE_KEY }}
           username: ${{ env.USERNAME }}
           envs: ARG1,ARG2,ARG3
-          script: |
-            hostname
-            ls -al
-            chmod +x ./shell-script/nginx_install.sh &&
-            ./shell-script/nginx_install.sh "$ARG1" "$ARG2" "$ARG3"
+          script_path: ./shell-script/nginx_install.sh "$ARG1" "$ARG2" "$ARG3"
 
           
   job-2:
