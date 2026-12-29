@@ -23,9 +23,15 @@ jobs:
             pwd
             ls -al
       - uses: actions/checkout@v7
-      - run: |
-          chmod +x ./shell-script/nginx_install.sh &&
-          ./shell-script/nginx_install.sh
+      - env:
+          arg1: ${{ vars.ARG1 }}
+          arg2: ${{ vars.ARG2 }}
+          arg3: ${{ vars.ARG3 }}
+        run: ls -l
+        # run: |
+        #   chmod +x ./shell-script/nginx_install.sh &&
+        #   ./shell-script/nginx_install.sh 
+      - run: env
           
   job-2:
     env:
