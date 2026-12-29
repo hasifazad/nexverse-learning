@@ -22,7 +22,7 @@ jobs:
           script: |
             pwd
             ls -al
-      - uses: GuillaumeFalourd/clone-github-repo-action@v2.3
+      - uses: actions/checkout@v7
       - run: ls -l
           
   job-2:
