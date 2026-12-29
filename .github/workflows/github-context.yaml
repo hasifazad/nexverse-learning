@@ -27,11 +27,10 @@ jobs:
           ARG1: ${{ vars.ARG1 }}
           ARG2: ${{ vars.ARG2 }}
           ARG3: ${{ vars.ARG3 }}
-        run: ls -l
-        # run: |
-        #   chmod +x ./shell-script/nginx_install.sh &&
-        #   ./shell-script/nginx_install.sh 
-      - run: env
+        run: env
+          # chmod +x ./shell-script/nginx_install.sh &&
+          # ./shell-script/nginx_install.sh 
+
           
   job-2:
     env:
