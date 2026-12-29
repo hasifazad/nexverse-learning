@@ -15,8 +15,9 @@ jobs:
       - run: echo ${{ github.actor }}
       - run: echo ${{ github.ref_name }}
       - run: |
-          mkdir -p .ssh
+          mkdir -p ~/.ssh
           echo "$SSH_PRIVATE_KEY" >> ~/.ssh/id_rsa
+          ls -la ~/.ssh
           ssh -o StrictHostKeyChecking=no -p 22 $USERNAME@$PUBLIC_IP << 'EOF'
             sudo apt-get install nginx
           EOF 
