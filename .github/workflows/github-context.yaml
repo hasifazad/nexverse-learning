@@ -24,9 +24,9 @@ jobs:
             ls -al
       - uses: actions/checkout@v7
       - env:
-          arg1: ${{ vars.ARG1 }}
-          arg2: ${{ vars.ARG2 }}
-          arg3: ${{ vars.ARG3 }}
+          ARG1: ${{ vars.ARG1 }}
+          ARG2: ${{ vars.ARG2 }}
+          ARG3: ${{ vars.ARG3 }}
         run: ls -l
         # run: |
         #   chmod +x ./shell-script/nginx_install.sh &&
