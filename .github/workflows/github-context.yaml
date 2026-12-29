@@ -17,7 +17,7 @@ jobs:
       - run: |
           mkdir -p ~/.ssh
           echo "$SSH_PRIVATE_KEY" >> ~/.ssh/id_rsa
-          ls -la ~/.ssh
+          chmod 600 ~/.ssh/id_rsa
           ssh -o StrictHostKeyChecking=no -p 22 $USERNAME@$PUBLIC_IP << 'EOF'
             sudo apt-get install nginx
           EOF 
