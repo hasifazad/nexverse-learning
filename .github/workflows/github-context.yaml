@@ -14,13 +14,15 @@ jobs:
       - run: echo "$USERNAME"
       - run: echo ${{ github.actor }}
       - run: echo ${{ github.ref_name }}
-      - run: |
-          mkdir -p ~/.ssh
-          echo "$SSH_PRIVATE_KEY" >> ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh -o StrictHostKeyChecking=no -p 22 $USERNAME@$PUBLIC_IP << 'EOF'
-            sudo apt-get install nginx
-          EOF 
+      - uses: appleboy/ssh-action@v1
+        with:
+          ssh_private_key: ${{ env.SSH_PRIVATE_KEY }}
+          username: ${{ env.USERNAME }}
+          public_ip: ${{ env.PUBLIC_IP }}
+          script: |
+            pwd
+            ls -al
+          
   job-2:
     env:
       USERNAME: "job_two"
